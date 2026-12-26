@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 Yukihiko Shinoda
+# SPDX-License-Identifier: MIT
 """Masks rows excluding target transaction row in Gold Point Card Plus CSV."""
 
 import csv
