@@ -1,19 +1,19 @@
 [dependency-groups]
 dev = [
-    "invokelint[basic]>=0.24.0",
-    "pyvelocity",
+  "invokelint[basic]>=0.24.0",
+  "pyvelocity",
 ]
 
 [project]
 authors = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 name = "maskgoldpointcardpluscsv"
 version = "0.1.0"
 description = "Masks rows excluding target transaction row in Gold Point Card Plus CSV."
 license = {file = "LICENSE"}
 maintainers = [
-    {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
+  {name = "Yukihiko Shinoda", email = "yuk.hik.future@gmail.com"},
 ]
 readme = "README.md"
 requires-python = ">=3.15"
@@ -31,13 +31,13 @@ skips = ["tests/*.py"]
 
 [tool.coverage.report]
 exclude_also = [
-    # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
-    #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
-    "if TYPE_CHECKING:",
-    # Pylint will detect instead:
-    # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
-    #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
-    "raise NotImplementedError",
+  # Assume `if TYPE_CHECKING: ... else: ...` block is covered · Issue #831 · nedbat/coveragepy
+  #   https://github.com/nedbat/coveragepy/issues/831#issuecomment-517778185
+  "if TYPE_CHECKING:",
+  # Pylint will detect instead:
+  # - abstract-method / W0223 - Pylint 2.17.0-dev0 documentation
+  #   https://pylint.readthedocs.io/en/latest/user_guide/messages/warning/abstract-method.html
+  "raise NotImplementedError",
 ]
 
 [tool.docformatter]
@@ -97,7 +97,7 @@ min-public-methods = "1"
 # log_cli_level = "DEBUG"
 # log_format = "%(asctime)s %(process)d %(levelname)s %(name)s:%(filename)s:%(lineno)d %(message)s"
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+  "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
 
 [tool.ruff]
@@ -106,38 +106,38 @@ line-length = 119
 [tool.ruff.lint]
 # Keep `# noqa` comments for rules that only other linters (flake8-bugbear, dlint, hacking) check.
 external = [
-    "B043",
-    "B901",
-    "B903",
-    "B909",
-    "B950",
-    "DUO",
-    "H",
+  "B043",
+  "B901",
+  "B903",
+  "B909",
+  "B950",
+  "DUO",
+  "H",
 ]
 # D401 is excluded by the Google convention, so it has to be selected explicitly.
 select = ["ALL", "D401"]
 ignore = [
-    # lint.pydocstyle
-    # Reason: Docstring may be missed since docstring-min-length is set.
-    "D101",    # Missing docstring in public class
-    "D102",    # Missing docstring in public method
-    "D103",    # Missing docstring in public function
-    "D105",    # Missing docstring in magic method
-    "D106",    # Missing docstring in public nested class
-    "D107",    # Missing docstring in __init__
-    # Reason: First line may ends with function signature for expression.
-    "D402",    # First line should not be the function’s “signature”
-    # Reason: First line may ends with ":" for expression.
-    "D415",    # First line should end with a period, question mark, or exclamation point
-    # Reason: `Line too long` is checked by flake8-bugbear.
-    "E501",    # Line too long ({width} > {limit})
+  # lint.pydocstyle
+  # Reason: Docstring may be missed since docstring-min-length is set.
+  "D101",    # Missing docstring in public class
+  "D102",    # Missing docstring in public method
+  "D103",    # Missing docstring in public function
+  "D105",    # Missing docstring in magic method
+  "D106",    # Missing docstring in public nested class
+  "D107",    # Missing docstring in __init__
+  # Reason: First line may ends with function signature for expression.
+  "D402",    # First line should not be the function’s “signature”
+  # Reason: First line may ends with ":" for expression.
+  "D415",    # First line should end with a period, question mark, or exclamation point
+  # Reason: `Line too long` is checked by flake8-bugbear.
+  "E501",    # Line too long ({width} > {limit})
 ]
 unfixable = [
-    # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
-    #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
-    "PLC1901",
-    # To handle mypy's bug in case when use Pydantic custom data type.
-    "SIM108",  # Use ternary operator `extra_context = {} if extra_context is None else request.param` instead of `if`-`else`-block
+  # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
+  #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
+  "PLC1901",
+  # To handle mypy's bug in case when use Pydantic custom data type.
+  "SIM108",  # Use ternary operator `extra_context = {} if extra_context is None else request.param` instead of `if`-`else`-block
 ]
 
 [tool.ruff.lint.mccabe]
