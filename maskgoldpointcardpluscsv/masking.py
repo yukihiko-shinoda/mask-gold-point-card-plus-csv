@@ -29,11 +29,13 @@ class MaskingGoldPointCardPlusCSV:
         self.output_file_name = Path(str(self.input_file_name).replace(".csv", "_masked.csv"))
 
     def write_masked(self) -> None:
-        with self.output_file_name.open("w", encoding="shift_jis_2004") as file:
+        # newline="" lets csv.writer control line endings; otherwise Windows writes \r\r\n.
+        with self.output_file_name.open("w", encoding="shift_jis_2004", newline="") as file:
             self._write_masked(csv.writer(file))
 
     def _write_masked(self, writer: _csv.Writer) -> None:
-        with self.input_file_name.open("r", encoding="shift_jis_2004") as file:
+        # newline="" keeps newlines inside quoted fields as the csv module requires.
+        with self.input_file_name.open("r", encoding="shift_jis_2004", newline="") as file:
             self.__write_masked(writer, iter(csv.reader(file)))
 
     def __write_masked(self, writer: _csv.Writer, lines: Iterator[list[str]]) -> None:
