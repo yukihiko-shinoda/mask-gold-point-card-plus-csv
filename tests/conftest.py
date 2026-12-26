@@ -13,24 +13,24 @@ if TYPE_CHECKING:
 
 ENCODING = "shift_jis_2004"
 USED_STORE_TO_EXCLUDE = "ソフトバンクでんき"
-HEADER = ["利用日", "利用店名", "利用者", "支払方法", "利用金額", "支払金額", "備考"]
-INPUT_ROWS = [
+HEADER = ("利用日", "利用店名", "利用者", "支払方法", "利用金額", "支払金額", "備考")
+INPUT_ROWS = (
     HEADER,
-    ["2026/02/01", "ヨドバシカメラ", "本人", "1回", "1000", "1000", "メモ"],
-    ["2026/02/05", USED_STORE_TO_EXCLUDE, "本人", "1回", "5000", "5000", "電気料金"],
-    ["2026/02/10", "コンビニ", "家族", "1回", "300", "300", ""],
-]
-EXPECTED_ROWS = [
+    ("2026/02/01", "ヨドバシカメラ", "本人", "1回", "1000", "1000", "メモ"),
+    ("2026/02/05", USED_STORE_TO_EXCLUDE, "本人", "1回", "5000", "5000", "電気料金"),
+    ("2026/02/10", "コンビニ", "家族", "1回", "300", "300", ""),
+)
+EXPECTED_ROWS = (
     HEADER,
-    ["2026/02/01", "****", "本人", "1回", "1000", "1000", "****"],
-    ["2026/02/05", USED_STORE_TO_EXCLUDE, "本人", "1回", "5000", "5000", "電気料金"],
-    ["2026/02/10", "****", "家族", "1回", "300", "300", ""],
-]
+    ("2026/02/01", "****", "本人", "1回", "1000", "1000", "****"),
+    ("2026/02/05", USED_STORE_TO_EXCLUDE, "本人", "1回", "5000", "5000", "電気料金"),
+    ("2026/02/10", "****", "家族", "1回", "300", "300", ""),
+)
 
 
-def read_rows(path: Path) -> list[list[str]]:
+def read_rows(path: Path) -> tuple[tuple[str, ...], ...]:
     with path.open("r", encoding=ENCODING, newline="") as file:
-        return list(csv.reader(file))
+        return tuple(tuple(row) for row in csv.reader(file))
 
 
 @pytest.fixture(name="input_csv")
