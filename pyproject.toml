@@ -132,16 +132,6 @@ ignore = [
     # Reason: `Line too long` is checked by flake8-bugbear.
     "E501",    # Line too long ({width} > {limit})
 ]
-fixable = [
-    "COM812",  # Trailing comma missing
-    "EM102",   # Exception must not use an f-string literal, assign to variable first
-    "I",       # isort
-    "PT001",   # Use `@pytest.fixture()` over `@pytest.fixture`
-    "PT006",   # Wrong name(s) type in `@pytest.mark.parametrize`, expected `tuple`
-    "UP006",   # Use {} instead of {} for type annotations
-    "UP015",   # Unnecessary open mode parameters
-    "UP037",   # Remove quotes from type annotation
-]
 unfixable = [
     # When fix `return a and b != ""` as `return a and b`, mypy will report warning:
     #   error: Incompatible return value type (got "Union[Literal[False], str]", expected "bool")  [return-value]
