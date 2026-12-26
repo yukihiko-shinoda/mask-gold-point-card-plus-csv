@@ -64,6 +64,7 @@ extend_ignore = [
   # Cohesion may be in experimental.
   "H601",
 ]
+max-complexity = 5
 statistics = true
 show_source = true
 exclude = [
@@ -92,11 +93,6 @@ min-public-methods = "1"
 markers = [
     "slow: marks tests as slow (deselect with '-m \"not slow\"')",
 ]
-
-[tool.radon]
-cc_min = "B"
-show_complexity = true
-show_mi = true
 
 [tool.ruff]
 line-length = 119
@@ -136,6 +132,9 @@ unfixable = [
     # To handle mypy's bug in case when use Pydantic custom data type.
     "SIM108",  # Use ternary operator `extra_context = {} if extra_context is None else request.param` instead of `if`-`else`-block
 ]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5
 
 [tool.ruff.lint.isort]
 force-single-line = true
