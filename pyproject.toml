@@ -62,6 +62,13 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
 
+[project.scripts]
+mask-gold-point-card-plus-csv = "maskgoldpointcardpluscsv.cli:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
 [tool.bandit.assert_used]
 skips = ["tests/*.py"]
 

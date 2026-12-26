@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pytest
 
-MAIN_PATH = Path(__file__).parent.parent / "main.py"
 ENCODING = "shift_jis_2004"
 USED_STORE_TO_EXCLUDE = "ソフトバンクでんき"
 HEADER = ["利用日", "利用店名", "利用者", "支払方法", "利用金額", "支払金額", "備考"]
@@ -39,10 +38,5 @@ def fixture_input_csv(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def argv_main(input_csv: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "argv", ["main.py", str(input_csv), USED_STORE_TO_EXCLUDE])
-
-
-@pytest.fixture
-def argv_script(input_csv: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "argv", [str(MAIN_PATH), str(input_csv), USED_STORE_TO_EXCLUDE])
+def argv(input_csv: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(sys, "argv", ["mask-gold-point-card-plus-csv", str(input_csv), USED_STORE_TO_EXCLUDE])

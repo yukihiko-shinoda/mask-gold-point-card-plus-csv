@@ -1,15 +1,10 @@
-"""Tests for main.py."""
+"""Tests for masking.py."""
 
-import runpy
 from typing import TYPE_CHECKING
 
-import pytest
-
-from main import MaskingGoldPointCardPlusCSV
-from main import main
-from main import mask
+from maskgoldpointcardpluscsv.masking import MaskingGoldPointCardPlusCSV
+from maskgoldpointcardpluscsv.masking import mask
 from tests.conftest import EXPECTED_ROWS
-from tests.conftest import MAIN_PATH
 from tests.conftest import USED_STORE_TO_EXCLUDE
 from tests.conftest import read_rows
 
@@ -43,18 +38,4 @@ class TestMaskingGoldPointCardPlusCSV:
 
     def test_write_masked(self, input_csv: "Path") -> None:
         MaskingGoldPointCardPlusCSV(input_csv, USED_STORE_TO_EXCLUDE).write_masked()
-        assert read_rows(input_csv.with_name("202602_masked.csv")) == EXPECTED_ROWS
-
-
-class TestMain:
-    """Tests for main() and running as a script."""
-
-    @pytest.mark.usefixtures("argv_main")
-    def test_main(self, input_csv: "Path") -> None:
-        main()
-        assert read_rows(input_csv.with_name("202602_masked.csv")) == EXPECTED_ROWS
-
-    @pytest.mark.usefixtures("argv_script")
-    def test_run_as_script(self, input_csv: "Path") -> None:
-        runpy.run_path(str(MAIN_PATH), run_name="__main__")
         assert read_rows(input_csv.with_name("202602_masked.csv")) == EXPECTED_ROWS

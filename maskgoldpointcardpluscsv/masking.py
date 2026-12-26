@@ -1,7 +1,6 @@
 """Masks rows excluding target transaction row in Gold Point Card Plus CSV."""
 
 import csv
-import sys
 from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
@@ -43,13 +42,3 @@ class MaskingGoldPointCardPlusCSV:
                 writer.writerow(line)
                 continue
             writer.writerow(mask(line))
-
-
-def main() -> None:
-    input_file_name = Path(sys.argv[1])
-    used_store_to_exclude = sys.argv[2]
-    MaskingGoldPointCardPlusCSV(input_file_name, used_store_to_exclude).write_masked()
-
-
-if __name__ == "__main__":
-    main()
