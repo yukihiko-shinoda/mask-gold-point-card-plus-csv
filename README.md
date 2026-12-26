@@ -2,14 +2,18 @@
 
 Masks rows excluding target transaction row in Gold Point Card Plus CSV.
 
+## Requirements
+
+- [uv](https://docs.astral.sh/uv/)
+
 ## Usage
 
 ```bash
-docker compose run --rm mask-gold-point-card-plus-csv <file name> <exclude string from masking>
+uv run mask-gold-point-card-plus-csv <file name> <exclude string from masking>
 ```
 
 ## Example
 
 ```bash
-docker compose run --rm mask-gold-point-card-plus-csv 202506.csv ソフトバンクでんき
+uv run mask-gold-point-card-plus-csv 202506.csv ソフトバンクでんき
 ```
