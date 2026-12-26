@@ -2,9 +2,12 @@
 
 import csv
 import sys
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 ENCODING = "shift_jis_2004"
 USED_STORE_TO_EXCLUDE = "ソフトバンクでんき"

@@ -16,6 +16,6 @@ class TestMain:
     """Tests for main()."""
 
     @pytest.mark.usefixtures("argv")
-    def test_writes_masked_csv(self, input_csv: "Path") -> None:
+    def test_writes_masked_csv(self, input_csv: Path) -> None:
         main()
         assert read_rows(input_csv.with_name("202602_masked.csv")) == EXPECTED_ROWS

@@ -1,12 +1,12 @@
 """Masks rows excluding target transaction row in Gold Point Card Plus CSV."""
 
 import csv
-from collections.abc import Iterator
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    import _csv  # noqa: F401,RUF100
+    import _csv
+    from collections.abc import Iterator
 
 
 def mask(line: list[str]) -> list[str]:
@@ -30,11 +30,11 @@ class MaskingGoldPointCardPlusCSV:
         with self.output_file_name.open("w", encoding="shift_jis_2004") as file:
             self._write_masked(csv.writer(file))
 
-    def _write_masked(self, writer: "_csv._writer") -> None:
+    def _write_masked(self, writer: _csv.Writer) -> None:
         with self.input_file_name.open("r", encoding="shift_jis_2004") as file:
             self.__write_masked(writer, iter(csv.reader(file)))
 
-    def __write_masked(self, writer: "_csv._writer", lines: Iterator[list[str]]) -> None:
+    def __write_masked(self, writer: _csv.Writer, lines: Iterator[list[str]]) -> None:
         # Copy the raw header line
         writer.writerow(next(lines))
         for line in lines:

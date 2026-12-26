@@ -32,10 +32,10 @@ class TestMask:
 class TestMaskingGoldPointCardPlusCSV:
     """Tests for MaskingGoldPointCardPlusCSV."""
 
-    def test_init(self, input_csv: "Path") -> None:
+    def test_init(self, input_csv: Path) -> None:
         masking = MaskingGoldPointCardPlusCSV(input_csv, USED_STORE_TO_EXCLUDE)
         assert masking.output_file_name == input_csv.with_name("202602_masked.csv")
 
-    def test_write_masked(self, input_csv: "Path") -> None:
+    def test_write_masked(self, input_csv: Path) -> None:
         MaskingGoldPointCardPlusCSV(input_csv, USED_STORE_TO_EXCLUDE).write_masked()
         assert read_rows(input_csv.with_name("202602_masked.csv")) == EXPECTED_ROWS
